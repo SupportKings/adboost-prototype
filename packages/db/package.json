@@ -1,0 +1,26 @@
+{
+	"name": "@workspace/db",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"db:push": "drizzle-kit push",
+		"db:studio": "drizzle-kit studio",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:pull": "drizzle-kit pull && mv src/migrations/schema.ts src/migrations/relations.ts src/schema/ && rm -f src/migrations/0*.sql && rm -rf src/migrations/meta"
+	},
+	"dependencies": {
+		"drizzle-orm": "^0.45.1",
+		"pg": "^8.16.3"
+	},
+	"devDependencies": {
+		"@types/pg": "^8.15.5",
+		"drizzle-kit": "^0.31.4",
+		"typescript": "^5.9.2"
+	}
+}
