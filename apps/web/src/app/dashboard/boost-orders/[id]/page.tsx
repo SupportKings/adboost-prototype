@@ -16,7 +16,6 @@ import {
 	YAxis,
 } from "recharts";
 import MainLayout from "@/components/layout/main-layout";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { StatusBadge } from "@/features/adboost/components/status-badge";
@@ -364,14 +363,9 @@ export default function BoostOrderDetailPage() {
 					{/* Comment Delivery Progress */}
 					<Card>
 						<CardHeader>
-							<div className="flex items-center gap-2">
-								<CardTitle className="text-sm">
-									Comment Delivery Progress
-								</CardTitle>
-								<Badge className="bg-amber-100 text-amber-800 border-amber-300 text-[10px]">
-									PROTOTYPE
-								</Badge>
-							</div>
+							<CardTitle className="text-sm">
+								Comment Delivery Progress
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<ResponsiveContainer width="100%" height={220}>
@@ -436,14 +430,9 @@ export default function BoostOrderDetailPage() {
 					{/* Comments Posted Over Time */}
 					<Card>
 						<CardHeader>
-							<div className="flex items-center gap-2">
-								<CardTitle className="text-sm">
-									Comments Posted Over Time
-								</CardTitle>
-								<Badge className="bg-amber-100 text-amber-800 border-amber-300 text-[10px]">
-									PROTOTYPE
-								</Badge>
-							</div>
+							<CardTitle className="text-sm">
+								Comments Posted Over Time
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<ResponsiveContainer width="100%" height={220}>

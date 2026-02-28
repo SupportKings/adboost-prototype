@@ -14,7 +14,6 @@ import {
 } from "recharts";
 
 import MainLayout from "@/components/layout/main-layout";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -371,17 +370,9 @@ export default function RequestDetailPage() {
 				{/* Prototype Metrics */}
 				<Card>
 					<CardHeader>
-						<div className="flex items-center gap-2">
-							<CardTitle className="text-sm">
-								Time to Resolution
-							</CardTitle>
-							<Badge
-								variant="outline"
-								className="border-amber-300 bg-amber-50 text-[10px] text-amber-700 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-400"
-							>
-								PROTOTYPE
-							</Badge>
-						</div>
+						<CardTitle className="text-sm">
+							Time to Resolution
+						</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<div className="h-[260px] w-full">

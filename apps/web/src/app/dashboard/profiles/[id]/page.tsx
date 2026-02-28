@@ -348,17 +348,9 @@ export default function ProfileDetailPage() {
 					{/* Daily Activity Over Time */}
 					<Card>
 						<CardHeader>
-							<div className="flex items-center gap-2">
-								<CardTitle className="text-sm">
-									Daily Activity Over Time
-								</CardTitle>
-								<Badge
-									variant="outline"
-									className="border-amber-300 bg-amber-50 text-[10px] text-amber-700 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-400"
-								>
-									PROTOTYPE
-								</Badge>
-							</div>
+							<CardTitle className="text-sm">
+								Daily Activity Over Time
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<div className="h-[220px] w-full">
@@ -419,17 +411,9 @@ export default function ProfileDetailPage() {
 					{/* Comments by Status */}
 					<Card>
 						<CardHeader>
-							<div className="flex items-center gap-2">
-								<CardTitle className="text-sm">
-									Comments by Status
-								</CardTitle>
-								<Badge
-									variant="outline"
-									className="border-amber-300 bg-amber-50 text-[10px] text-amber-700 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-400"
-								>
-									PROTOTYPE
-								</Badge>
-							</div>
+							<CardTitle className="text-sm">
+								Comments by Status
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<div className="h-[220px] w-full">

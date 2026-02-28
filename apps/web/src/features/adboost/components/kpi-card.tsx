@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Line, LineChart, ResponsiveContainer } from "recharts";
@@ -42,17 +41,6 @@ interface KpiCardTrendProps extends KpiCardBaseProps {
 }
 
 type KpiCardProps = KpiCardSingleProps | KpiCardStatusProps | KpiCardTrendProps;
-
-function PrototypeBadge() {
-	return (
-		<Badge
-			variant="outline"
-			className="border-amber-300 bg-amber-50 text-[10px] text-amber-700 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-400"
-		>
-			PROTOTYPE
-		</Badge>
-	);
-}
 
 function SingleContent({
 	value,
@@ -146,7 +134,6 @@ export function KpiCard(props: KpiCardProps) {
 				<CardTitle className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
 					{title}
 				</CardTitle>
-				<PrototypeBadge />
 			</CardHeader>
 			<CardContent className="py-0">
 				{mode === "single" && (

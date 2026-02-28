@@ -14,7 +14,6 @@ import {
 } from "recharts";
 
 import MainLayout from "@/components/layout/main-layout";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { DetailSection } from "@/features/adboost/components/detail-section";
@@ -363,14 +362,9 @@ export default function CommentDetailPage() {
 				{/* ── Prototype Metrics ─────────────────────────────── */}
 				<Card>
 					<CardHeader>
-						<div className="flex items-center gap-2">
-							<CardTitle className="text-sm">
-								Thread Activity
-							</CardTitle>
-							<Badge className="bg-amber-100 text-amber-800 border-amber-300 text-[10px]">
-								PROTOTYPE
-							</Badge>
-						</div>
+						<CardTitle className="text-sm">
+							Thread Activity
+						</CardTitle>
 					</CardHeader>
 					<CardContent>
 						{threadComments.length > 0 ? (

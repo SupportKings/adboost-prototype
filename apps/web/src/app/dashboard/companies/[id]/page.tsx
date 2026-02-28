@@ -15,7 +15,6 @@ import {
 	YAxis,
 } from "recharts";
 
-import { Badge } from "@/components/ui/badge";
 import MainLayout from "@/components/layout/main-layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -344,14 +343,9 @@ export default function CompanyDetailPage() {
 					{/* Monthly Revenue from Client */}
 					<Card>
 						<CardHeader>
-							<div className="flex items-center gap-2">
-								<CardTitle className="text-sm">
-									Monthly Revenue from Client
-								</CardTitle>
-								<Badge className="bg-amber-100 text-amber-800 border-amber-300 text-[10px]">
-									PROTOTYPE
-								</Badge>
-							</div>
+							<CardTitle className="text-sm">
+								Monthly Revenue from Client
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<ResponsiveContainer width="100%" height={220}>
@@ -396,14 +390,9 @@ export default function CompanyDetailPage() {
 					{/* Boost Orders by Status */}
 					<Card>
 						<CardHeader>
-							<div className="flex items-center gap-2">
-								<CardTitle className="text-sm">
-									Boost Orders by Status
-								</CardTitle>
-								<Badge className="bg-amber-100 text-amber-800 border-amber-300 text-[10px]">
-									PROTOTYPE
-								</Badge>
-							</div>
+							<CardTitle className="text-sm">
+								Boost Orders by Status
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<ResponsiveContainer width="100%" height={220}>
