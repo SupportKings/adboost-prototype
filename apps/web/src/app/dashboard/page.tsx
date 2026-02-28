@@ -40,7 +40,7 @@ async function HomeAsync() {
 			<MainLayout headers={[<DashboardHeader key="dashboard-header" />]}>
 				<div className="space-y-6 p-6">
 					<div className="space-y-2">
-						<h1 className="text-3xl">Welcome to OpsKings Operating System</h1>
+						<h1 className="text-3xl">Welcome to AdBoost Operating System</h1>
 						<p className="text-lg text-muted-foreground">
 							Welcome Aboard! As our relation goes by, you will see your
 							dedicated OS starting to get populated with features.
