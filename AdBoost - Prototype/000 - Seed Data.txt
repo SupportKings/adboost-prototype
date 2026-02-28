@@ -1,0 +1,179 @@
+#GlobalSettings
+-CompanyName: Ad Boost (by AdRevival)
+-CompanyWebsite: [human fills this in]
+-CompanyOwnerRegion: United States (Dan Gohan & Jan van Dijk)
+-ClientsRegion: United States (80%), with some UK/EU/Australia advertisers (20%). Mix of e-commerce, SaaS, health/fitness, info products, supplements, finance, and local businesses.
+-BusinessStartDate: 2025-06-01
+
+#companies
+*Realistic Record Count: 40 (30 clients, 5 profile suppliers, 3 proxy providers, 2 LLM providers)
+
+*Plausible Values
+-full_name: Mix of DTC e-commerce brands, SaaS companies, supplement brands, fitness coaches, info product sellers, and local businesses. Vendors are profile farm operators, proxy service companies, and AI providers.
+-email: Professional email at company domain for clients; generic gmail/protonmail for smaller vendors
+-phone: US phone numbers (80%), international (20%)
+-is_client: true for 30 records, false for vendor-only records
+-is_vendor: true for 10 records (some companies are both client and vendor)
+-status_category_id: 5 New, 8 Meta Connected, 15 Active, 2 Paused, 0 Churned (trending toward more Active over time)
+-source_category_id: 40% Facebook Group, 25% Referral, 20% Twitter/X, 15% Direct
+-vendor_type_category_id: Profile Supplier (5), Proxy Provider (3), LLM Provider (2) — only for vendor records
+-meta_account_connected: true for all Active clients, false for New clients
+-website: Company website URLs
+-whop_customer_id: Whop IDs for all paying clients (format: cus_XXXXX)
+-internal_notes: Onboarding notes, niche specialties, account history
+
+#contacts
+*Realistic Record Count: 1-3 per client company (solo ad managers often have just 1)
+
+*Plausible Values
+-full_name: Professional names matching US demographics (80%), international (20%)
+-email: Professional email at client company domain
+-phone: US phone numbers primarily
+-role_category_id: Owner (50%), Ad Manager (35%), Billing Contact (15%)
+-is_primary: true for 1 per company, false for others
+
+#internal_team
+*Realistic Record Count: 4
+
+*Plausible Values
+-full_name: Dan Gohan, Jan van Dijk, plus 2 VAs
+-email: Professional email at AdRevival domain
+-phone: US phone numbers
+-job_title: Co-Founder, Co-Founder, Virtual Assistant, Virtual Assistant
+-status_category_id: Active (3), On Leave (1)
+
+#account_assignments
+*Realistic Record Count: 1-2 per client company
+
+*Plausible Values
+-entity_type: companies (primary), boost_orders (for VAs)
+-assignment_type_category_id: Primary Owner (70%), Support (30%)
+
+#offers
+*Realistic Record Count: 4
+
+*Plausible Values
+-name: Comment Monitoring (Offer 1), Boost Starter, Boost Pro, Boost Enterprise
+-description: Feature descriptions for each tier
+-offer_type_category_id: Monitoring (1 offer), Engagement (3 offers)
+-price: $50, $500, $1,500, $5,000
+-currency: USD
+-billing_frequency_category_id: Monthly (all)
+-credits_included: null (monitoring), 50, 200, 1000
+-is_active: true (all)
+
+#company_purchases
+*Realistic Record Count: 1-3 per active client (current + historical billing periods)
+
+*Plausible Values
+-status_category_id: Active (15), Credits Depleted (5), Expired (10), Pending (3), Cancelled (2)
+-capacity_total: 50, 200, or 1000 matching offer tier
+-capacity_unit_category_id: Comments (all)
+-start_date: Monthly billing periods starting from client activation date
+-end_date: 30 days after start_date
+-whop_subscription_id: Whop subscription IDs (format: sub_XXXXX)
+
+#client_ads
+*Realistic Record Count: 2-6 per active client (60-80 total)
+
+*Plausible Values
+-ad_url: Facebook ad URLs (format: https://www.facebook.com/ads/library/?id=XXXXXXXXXX)
+-ad_platform_id: Meta ad IDs (numeric, 15-16 digits)
+-product_type: Protein powder, Online course, SaaS tool, Supplements, Coaching program, E-commerce product, Local service, Info product
+-niche_category_id: E-commerce (30%), Health/Fitness (20%), SaaS (15%), Supplements (10%), Info Products (10%), Finance (5%), Local Business (5%), Fashion (3%), Real Estate (2%)
+-target_audience_description: Detailed audience descriptions (e.g., "Males 25-44 interested in weightlifting and nutrition", "Female entrepreneurs 30-50 looking for business coaching")
+-status_category_id: Active (70%), Paused (20%), Archived (10%)
+-monitoring_enabled: true for 40% of ads (Offer 1 clients)
+-auto_hide_negative: true for 25% of monitored ads
+-auto_respond_positive: true for 15% of monitored ads
+-auto_respond_url: Product landing page URLs for auto-respond enabled ads
+
+#boost_orders
+*Realistic Record Count: 3-8 per active client (100-150 total)
+
+*Plausible Values
+-order_number: Sequential (BO-10001 through BO-10150)
+-engagement_type_category_id: Positive Comments (60%), Negative-to-Positive Chain (25%), Objection Thread (15%)
+-comments_requested: 5-50 per order (trending up, ~10% per month, noisy). Small orders (5-10) for testing, larger (20-50) for established clients.
+-status_category_id: Complete (40%), In Progress (20%), Queued (15%), New (10%), Partially Complete (8%), Blocked (5%), Failed (2%)
+
+#comments
+*Realistic Record Count: 8-15 per boost order for scheduled, plus 5-20 monitored per active ad (800-1500 total)
+
+*Plausible Values
+-source_type_category_id: Scheduled (60%), Monitored (30%), Response (10%)
+-comment_text: AI-generated positive comments for scheduled (2-4 sentences, product-relevant, conversational tone). Organic comments for monitored (mix of positive/negative/neutral). Response comments reference the parent.
+-meta_comment_id: Facebook comment IDs (format: XXXXXXXXXX_XXXXXXXXXX) — present for Posted comments
+-status_category_id: Posted (65%), Scheduled (10%), Queued (8%), Posting (5%), Failed (7%), Blocked (5%)
+-sentiment_category_id: Positive (45%), Neutral (25%), Negative (20%), Ambiguous (10%) — primarily for monitored comments
+-action_category_id: No Action (50%), Auto-Responded (20%), Flagged for Review (15%), Auto-Hidden (15%) — for monitored comments only
+-fulfillment_method_category_id: Automated (80%), Manual VA (20%) — for scheduled comments only
+-commenter_name: Real-sounding Facebook display names — for monitored comments where profile_id is null
+-scheduled_at: Spread across business hours, 15-60 min spacing per profile per ad. Historical dates for posted, future dates for queued/scheduled.
+-detected_at: Within 1-48 hours of ad going live — for monitored comments only
+
+#profiles
+*Realistic Record Count: 80
+
+*Plausible Values
+-profile_name: Realistic Facebook display names matching persona demographics
+-status_category_id: Active (50%), New (10%), Warming Up (10%), Checkpoint (10%), Cooldown (10%), Banned (10%)
+-gender_category_id: Male (55%), Female (45%)
+-age_range_category_id: 25-34 (35%), 35-44 (30%), 18-24 (15%), 45-54 (12%), 55+ (8%)
+-location_category_id: US (70%), EU (20%), Other (10%)
+-persona_description: Detailed persona strings matching niche tags (e.g., "Fitness-obsessed dad, 38, CrossFit regular, protein shake reviewer", "Conservative trucker, 52, gun enthusiast, supports small business", "Tech-savvy college student, 22, early adopter, SaaS reviews")
+-multilogin_profile_id: MultiLogin UUIDs
+-proxy_address: IP:Port:User:Pass format proxy strings
+-actions_last_24h: 0-25 (trending up during business hours, noisy). Active profiles avg 8-15, cooldown profiles at 0, warming profiles at 2-5.
+-max_daily_actions: 15-30 depending on profile age and trust level
+
+#ad_metrics
+*Realistic Record Count: 1 per active ad per week (200-400 total snapshots)
+
+*Plausible Values
+-snapshot_date: Weekly snapshots, every Monday
+-cpm: $5.00 - $45.00 (trending down after boost starts, ~5-15% improvement per month, noisy). Pre-boost CPM higher, post-boost lower.
+-cpa: $8.00 - $120.00 (trending down after boost, noisy) — nullable for awareness campaigns
+-ctr: 0.005 - 0.035 (trending up after boost, ~3-8% improvement per month, gradual)
+-engagement_rate: 0.01 - 0.08 (trending up after boost, ~10-20% improvement per month, noisy)
+-impressions: 1,000 - 500,000 per snapshot (trending up, noisy)
+-likes: 5 - 2,000 per snapshot
+-comments_count: 3 - 500 per snapshot (clear increase after boost orders begin)
+-shares: 0 - 200 per snapshot
+-spend: $50 - $10,000 per snapshot period (varies widely by client budget)
+-captured_at: Same day as snapshot_date, between 6-9 AM UTC
+
+#entity_checks
+*Realistic Record Count: 1-4 per profile (100-200 total)
+
+*Plausible Values
+-entity_type: profiles (90%), client_ads (10%)
+-check_type_category_id: Profile Health (70%), Comment Quality (20%), Ad Review (10%)
+-result_category_id: Healthy (55%), Needs Attention (25%), At Risk (12%), Failed (8%)
+-findings: Detailed observations (e.g., "Profile posting normally, no flags. 12 actions in last 24h.", "Facebook checkpoint triggered — requires phone verification", "Comment quality declining — persona drift detected in last 5 posts")
+
+#requests
+*Realistic Record Count: 30-50
+
+*Plausible Values
+-request_number: Sequential (REQ-10001 through REQ-10050)
+-request_type_category_id: Support (40%), Profile Issue (25%), Bug (20%), Feature Request (15%)
+-source_category_id: DM (35%), Email (30%), Internal Discovery (25%), Portal (10%)
+-raised_by_type: contact (60%), internal_team (40%)
+-title: Brief descriptions (e.g., "Ad not receiving comments", "Profile banned mid-order", "Need to change ad URL", "Dashboard access request", "Comment posted with wrong persona")
+-description: Detailed issue descriptions, 2-5 sentences
+-priority_category_id: Normal (50%), Low (25%), Urgent (25%)
+-status_category_id: Resolved (40%), In Progress (25%), New (20%), Waiting on Client (10%), Won't Fix (5%)
+-related_entity_type: boost_orders (30%), profiles (25%), client_ads (25%), null (20%)
+-resolution: Resolution text for resolved requests, null for open requests
+
+#payments
+*Realistic Record Count: 1-2 per active billing period (40-60 total)
+
+*Plausible Values
+-direction_category_id: Inbound (75%), Outbound (25%)
+-amount: $50 - $5,000 for inbound (matching offer prices), $100 - $2,000 for outbound (profile/proxy costs)
+-currency: USD (95%), EUR (5%)
+-payment_method_category_id: Whop/Credit Card (70%), Crypto (20%), Bank Transfer (10%)
+-status_category_id: Completed (80%), Pending (10%), Failed (5%), Refunded (5%)
+-reference: Whop transaction IDs for inbound (format: txn_XXXXX), crypto tx hashes or bank refs for outbound

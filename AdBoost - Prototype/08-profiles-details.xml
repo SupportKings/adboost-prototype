@@ -1,0 +1,154 @@
+<!-- =========================
+     PROFILES – DETAILS PAGE
+     ========================= -->
+
+<!-- Page Summary for Profiles
+Fields:
+
+Profile Identity
+– profile_name
+– gender_category_id
+– age_range_category_id
+– location_category_id
+– persona_description
+
+Status & Limits
+– status_category_id
+– max_daily_actions
+– actions_last_24h
+
+Infrastructure
+– multilogin_profile_id
+– proxy_id (lookup → companies.full_name)
+– proxy_address
+– supplier_id (lookup → companies.full_name)
+
+Notes
+– internal_notes
+
+Child Tables:
+– comments: All comments posted by this profile
+– entity_checks: Health check history for this profile
+-->
+
+<!-- Process Remarks
+Team drills into a profile to check its health, review comment history, manage rate limits, and troubleshoot infrastructure issues. The persona description helps match profiles to appropriate ad niches.
+-->
+
+<!-- Navigation Path
+Profiles List → Profile Detail
+-->
+
+<page
+  name="profilesDetails"
+  layout="Details"
+  displayName="Profile Detail"
+  mainFieldIDs="profile_name,status_category_id"
+>
+
+  <pageSection
+    name="profiles_main_fields"
+    layout="fields"
+    table_id="profiles"
+  >
+    <subSection name="profile_identity" displayName="Profile Identity">
+      <field id="profile_name" displayName="Profile Name" displayType="Text" tooltip="Display name on Facebook" />
+      <field id="gender_category_id" displayName="Gender" displayType="SingleSelect" tooltip="Profile gender" />
+      <field id="age_range_category_id" displayName="Age Range" displayType="SingleSelect" tooltip="Profile age range bracket" />
+      <field id="location_category_id" displayName="Location" displayType="SingleSelect" tooltip="Profile location region" />
+      <field id="persona_description" displayName="Persona" displayType="Text" tooltip="Free-text persona description (e.g., 'Republican trucker', 'fitness mom')" />
+    </subSection>
+
+    <subSection name="status_limits" displayName="Status &amp; Limits">
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current profile status" />
+      <field id="max_daily_actions" displayName="Max Daily Actions" displayType="Integer" tooltip="Rate limit — max comments per 24-hour period" />
+      <field id="actions_last_24h" displayName="Actions (24h)" displayType="Integer" tooltip="Rolling count of actions in the last 24 hours" />
+    </subSection>
+
+    <subSection name="infrastructure" displayName="Infrastructure">
+      <field id="multilogin_profile_id" displayName="MultiLogin ID" displayType="Text" tooltip="External ID in MultiLogin browser platform" />
+      <field id="proxy_id" displayName="Proxy Vendor" tooltip="Proxy provider company">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="companies" field_id="full_name" />
+        </lookup>
+      </field>
+      <field id="proxy_address" displayName="Proxy Address" displayType="Text" tooltip="Assigned proxy connection string" />
+      <field id="supplier_id" displayName="Supplier" tooltip="Profile supplier company">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="companies" field_id="full_name" />
+        </lookup>
+      </field>
+    </subSection>
+
+    <subSection name="notes" displayName="Notes">
+      <field id="internal_notes" displayName="Internal Notes" displayType="Text" tooltip="Private team notes about this profile" />
+    </subSection>
+  </pageSection>
+
+  <!-- ===== PROTOTYPE ONLY: Metrics Section ===== -->
+  <pageSection type="metrics" name="Metrics">
+    <kpi id="profiles_detail_kpi_1"
+         name="Daily Activity Over Time"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Day vs Actions Count"
+         version="PROTOTYPE" />
+    <kpi id="profiles_detail_kpi_2"
+         name="Comments by Status"
+         type="Trend"
+         displayType="Bar Chart"
+         axesSummary="Comment Status vs Count"
+         version="PROTOTYPE" />
+  </pageSection>
+  <!-- ===== END PROTOTYPE ONLY ===== -->
+
+  <!-- ===== Child Tab: Comments ===== -->
+  <pageSection
+    name="profiles_child_tab_comments"
+    layout="child_tab"
+    displayName="Comments"
+  >
+    <component
+      name="comments_list"
+      layout="ListView"
+      table_id="comments"
+      createButton="HIDDEN"
+      editType="DETAILS"
+    >
+      <field id="client_ad_id" displayName="Ad" enableInlineEdit="FALSE" tooltip="Which ad this comment relates to">
+        <lookup>
+          <ref table_id="client_ads" field_id="product_type" />
+        </lookup>
+      </field>
+      <field id="comment_text" displayName="Comment" displayType="Text" enableInlineEdit="FALSE" tooltip="Comment content" />
+      <field id="source_type_category_id" displayName="Source" displayType="SingleSelect" enableInlineEdit="FALSE" tooltip="Scheduled, Monitored, or Response" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Current comment status" />
+      <field id="scheduled_at" displayName="Scheduled" displayType="DateTime" enableInlineEdit="FALSE" tooltip="When this comment was posted or is scheduled" />
+    </component>
+  </pageSection>
+
+  <!-- ===== Child Tab: Health Checks ===== -->
+  <pageSection
+    name="profiles_child_tab_entity_checks"
+    layout="child_tab"
+    displayName="Health Checks"
+  >
+    <component
+      name="entity_checks_list"
+      layout="ListView"
+      table_id="entity_checks"
+      createButton="VISIBLE"
+      editType="MODAL"
+    >
+      <field id="check_type_category_id" displayName="Check Type" displayType="SingleSelect" enableInlineEdit="FALSE" tooltip="Profile Health, Comment Quality, Ad Review" />
+      <field id="result_category_id" displayName="Result" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Healthy, Needs Attention, At Risk, Failed" />
+      <field id="checked_by_id" displayName="Checked By" enableInlineEdit="FALSE" tooltip="Team member who performed the check">
+        <lookup>
+          <ref table_id="internal_team" field_id="full_name" />
+        </lookup>
+      </field>
+      <field id="findings" displayName="Findings" displayType="Text" enableInlineEdit="TRUE" tooltip="Notes, metrics, observations from the check" />
+    </component>
+  </pageSection>
+
+</page>

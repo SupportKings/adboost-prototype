@@ -16,7 +16,7 @@
 		"jsx": "react-jsx",
 		"jsxImportSource": "hono/jsx"
 	},
-	"exclude": ["./tests"],
+	"exclude": ["./tests", "drizzle.config.ts"],
 	"tsc-alias": {
 		"resolveFullPaths": true
 	}

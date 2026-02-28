@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "opskings",
+      "name": "adboost-prototype",
       "devDependencies": {
         "@biomejs/biome": "^2.2.2",
         "@commitlint/cli": "^20.3.1",

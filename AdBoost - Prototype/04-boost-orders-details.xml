@@ -1,0 +1,122 @@
+<!-- =========================
+     BOOST_ORDERS – DETAILS PAGE
+     ========================= -->
+
+<!-- Page Summary for Boost Orders
+Fields:
+
+Order Info
+– order_number
+– company_id (lookup → companies.full_name)
+– client_ad_id (lookup → client_ads.product_type, client_ads.ad_url)
+– company_purchase_id (lookup → offers.name, company_purchases.capacity_total)
+
+Fulfillment
+– engagement_type_category_id
+– comments_requested
+– status_category_id
+
+Notes
+– internal_notes
+
+Child Tables:
+– comments: All comments tied to this boost order
+-->
+
+<!-- Process Remarks
+Team drills into an order to see fulfillment progress. They check how many comments have been posted vs queued, identify failed or blocked comments, and update order status as work progresses.
+-->
+
+<!-- Navigation Path
+Boost Orders List → Boost Order Detail
+OR Companies List → Company Detail → Boost Orders Tab → Boost Order Detail
+-->
+
+<page
+  name="boost_ordersDetails"
+  layout="Details"
+  displayName="Boost Order Detail"
+  mainFieldIDs="order_number,status_category_id"
+>
+
+  <pageSection
+    name="boost_orders_main_fields"
+    layout="fields"
+    table_id="boost_orders"
+  >
+    <subSection name="order_info" displayName="Order Info">
+      <field id="order_number" displayName="Order #" displayType="Text" tooltip="Human-readable order reference" />
+      <field id="company_id" displayName="Company" tooltip="Client who placed this order">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="companies" field_id="full_name" />
+        </lookup>
+      </field>
+      <field id="client_ad_id" displayName="Ad" tooltip="Which ad this order targets">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="client_ads" field_id="product_type" />
+          <ref table_id="client_ads" field_id="ad_url" />
+        </lookup>
+      </field>
+      <field id="company_purchase_id" displayName="Credit Pool" tooltip="Which subscription pool this order draws credits from">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="offers" field_id="name" />
+          <ref table_id="company_purchases" field_id="capacity_total" />
+        </lookup>
+      </field>
+    </subSection>
+
+    <subSection name="fulfillment" displayName="Fulfillment">
+      <field id="engagement_type_category_id" displayName="Engagement Type" displayType="SingleSelect" tooltip="Positive, Neg-to-Pos Chain, or Objection Thread" />
+      <field id="comments_requested" displayName="Comments Requested" displayType="Integer" tooltip="Number of comments ordered" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current fulfillment status" />
+    </subSection>
+
+    <subSection name="notes" displayName="Notes">
+      <field id="internal_notes" displayName="Internal Notes" displayType="Text" tooltip="Private team notes about this order" />
+    </subSection>
+  </pageSection>
+
+  <!-- ===== PROTOTYPE ONLY: Metrics Section ===== -->
+  <pageSection type="metrics" name="Metrics">
+    <kpi id="boost_orders_detail_kpi_1"
+         name="Comment Delivery Progress"
+         type="Trend"
+         displayType="Bar Chart"
+         axesSummary="Comment Status vs Count"
+         version="PROTOTYPE" />
+    <kpi id="boost_orders_detail_kpi_2"
+         name="Comments Posted Over Time"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Day vs Cumulative Comments Posted"
+         version="PROTOTYPE" />
+  </pageSection>
+  <!-- ===== END PROTOTYPE ONLY ===== -->
+
+  <!-- ===== Child Tab: Comments ===== -->
+  <pageSection
+    name="boost_orders_child_tab_comments"
+    layout="child_tab"
+    displayName="Comments"
+  >
+    <component
+      name="comments_list"
+      layout="ListView"
+      table_id="comments"
+      createButton="VISIBLE"
+      editType="DETAILS"
+    >
+      <field id="profile_id" displayName="Profile" enableInlineEdit="FALSE" tooltip="Which bot profile posted or will post this comment">
+        <lookup>
+          <ref table_id="profiles" field_id="profile_name" />
+        </lookup>
+      </field>
+      <field id="comment_text" displayName="Comment" displayType="Text" enableInlineEdit="FALSE" tooltip="Comment content" />
+      <field id="source_type_category_id" displayName="Source" displayType="SingleSelect" enableInlineEdit="FALSE" tooltip="Scheduled, Monitored, or Response" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Current comment status" />
+      <field id="scheduled_at" displayName="Scheduled" displayType="DateTime" enableInlineEdit="TRUE" tooltip="When this comment is planned to be posted" />
+      <!-- <field id="fulfillment_method_category_id" displayName="Method" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Automated or Manual VA" /> -->
+    </component>
+  </pageSection>
+
+</page>

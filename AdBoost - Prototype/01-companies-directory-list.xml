@@ -1,0 +1,88 @@
+<!-- =========================
+     COMPANIES - DIRECTORY LIST VIEW
+     ========================= -->
+
+<!-- Page Summary for Companies
+List Fields:
+– full_name
+– email
+– status_category_id
+– source_category_id
+– meta_account_connected
+– is_client
+
+KPIs (prototype only):
+– Open Tasks: Count of companies not yet Active (status < 200)
+– Status: Distribution by company_status
+– Trends: New companies per week
+-->
+
+<!-- Process Remarks
+Team uses this page to see all clients at a glance, filter by status or source, and quickly identify which clients need onboarding attention or have not yet connected their Meta account.
+-->
+
+<page name="companiesList" layout="DirectoryList" displayName="Companies">
+
+  <!-- ===== PROTOTYPE ONLY: KPIs and Row Snapshots ===== -->
+
+  <kpis>
+    <kpi id="companies_open_tasks_1"
+         name="Pending Onboarding"
+         type="Incomplete Task Count"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="companies_status_1"
+         name="Company Status Breakdown"
+         type="Status Value"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="companies_trend_1"
+         name="New Companies per Week"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Week vs Count of New Companies"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <!-- ===== END PROTOTYPE ONLY ===== -->
+
+  <component
+    name="companiesList"
+    layout="ListView"
+    table_id="companies"
+    createButton="VISIBLE"
+    editType="DETAILS"
+  >
+    <field id="full_name" displayName="Company Name" displayType="Text" tooltip="Client or vendor company name" />
+    <field id="email" displayName="Email" displayType="Email" tooltip="Primary contact email address" />
+    <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current onboarding/lifecycle stage" />
+    <field id="source_category_id" displayName="Source" displayType="SingleSelect" tooltip="How this company was acquired" />
+    <field id="meta_account_connected" displayName="Meta Connected" displayType="Text" tooltip="Whether the client has completed OAuth to Meta Ads Manager" />
+    <field id="is_client" displayName="Client" displayType="Text" tooltip="Is this company an Ad Boost client?" />
+
+    <!-- PROTOTYPE ONLY: Row Snapshots -->
+    <rowSnapshots>
+      <snapshot id="companies_row_snapshot_1"
+                name="Active Subscriptions"
+                type="Row Snapshot"
+                displayType="Row Snapshot"
+                show_delta="TRUE"
+                delta_window="WoW"
+                version="PROTOTYPE" />
+    </rowSnapshots>
+    <!-- END PROTOTYPE ONLY -->
+
+    <!-- Optional list fields (uncomment to include) -->
+    <!-- <field id="is_vendor" displayName="Vendor" displayType="Text" tooltip="Is this company a vendor (profile supplier, proxy provider)?" /> -->
+    <!-- <field id="phone" displayName="Phone" displayType="Phone" tooltip="Primary contact phone number" /> -->
+    <!-- There are no additional fields -->
+  </component>
+</page>

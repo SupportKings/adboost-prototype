@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { useRouter } from "next/navigation";
 
-import { authClient } from "@/lib/auth-client";
+import type { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -70,23 +70,8 @@ export function NavUser({ user }: { user: Session["user"] }) {
 
 	const handleLogout = async () => {
 		setIsLoggingOut(true);
-
-		await authClient.signOut({
-			fetchOptions: {
-				onError: (error) => {
-					console.error("Logout failed:", error);
-					setIsLoggingOut(false);
-				},
-				onSuccess: () => {
-					// We wrap our navigate in a setTimeout 0. This forces the code to run on the next tick,
-					// which protects us against some edge cases where you are signed out but the cookie isn't cleared yet
-					// causing you to bounce between routes over and over.
-					setTimeout(() => {
-						router.push("/");
-					}, 0);
-				},
-			},
-		});
+		// Prototype mode: just redirect to home, no real sign-out needed
+		router.push("/");
 	};
 
 	const handleThemeChange = (newTheme: "system" | "light" | "dark") => {

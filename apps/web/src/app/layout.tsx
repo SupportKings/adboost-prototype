@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Lora, Plus_Jakarta_Sans } from "next/font/google";
 import "../index.css";
 
 import Providers from "@/components/providers";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
+const fontSans = Plus_Jakarta_Sans({
 	subsets: ["latin"],
+	variable: "--font-sans",
 });
 
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
+const fontSerif = Lora({
 	subsets: ["latin"],
+	variable: "--font-serif",
+});
+
+const fontMono = IBM_Plex_Mono({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-	title: "OpsKings",
-	description: "OpsOS Template",
+	title: "AdBoost",
+	description: "AdBoost OS Prototype",
 };
 
 export default function RootLayout({
@@ -27,7 +33,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+				className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable} antialiased`}
 			>
 				<Providers>
 					<div className="root">{children}</div>

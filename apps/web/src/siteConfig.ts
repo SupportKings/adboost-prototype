@@ -1,5 +1,5 @@
 export const siteConfig = {
-	name: "OpsKings Operating System",
+	name: "AdBoost Operating System",
 	logo: {
 		// Path to your logo files (relative to public folder)
 		light: "/logo.png", // Light mode logo
@@ -15,8 +15,8 @@ export const siteConfig = {
 	},
 	contact: {
 		businessAnalyst: {
-			name: "Steven Da Silva",
-			email: "steven@opskings.com",
+			name: "Toni Debelic",
+			email: "toni@opskings.com",
 		},
 		slackChannel: {
 			id: "C05PW0FSW0M",

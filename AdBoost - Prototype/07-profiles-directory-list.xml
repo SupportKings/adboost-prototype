@@ -1,0 +1,82 @@
+<!-- =========================
+     PROFILES - DIRECTORY LIST VIEW
+     ========================= -->
+
+<!-- Page Summary for Profiles
+List Fields:
+– profile_name
+– status_category_id
+– gender_category_id
+– location_category_id
+– actions_last_24h
+– max_daily_actions
+
+KPIs (prototype only):
+– Open Tasks: Profiles needing attention (Checkpoint, Cooldown)
+– Status: Distribution by profile_status
+– Trends: Banned profiles per week
+-->
+
+<!-- Process Remarks
+Team uses this as an inventory dashboard. They filter by status to see Active profiles available for assignments, profiles in Cooldown or Checkpoint that need attention, and Banned profiles that are permanently lost. The actions_last_24h vs max_daily_actions comparison helps identify profiles approaching rate limits.
+-->
+
+<page name="profilesList" layout="DirectoryList" displayName="Profiles">
+
+  <kpis>
+    <kpi id="profiles_open_tasks_1"
+         name="Profiles Needing Attention"
+         type="Incomplete Task Count"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="profiles_status_1"
+         name="Profile Status Breakdown"
+         type="Status Value"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="profiles_trend_1"
+         name="Banned Profiles per Week"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Week vs Count of Banned Profiles"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <component
+    name="profilesList"
+    layout="ListView"
+    table_id="profiles"
+    createButton="VISIBLE"
+    editType="DETAILS"
+  >
+    <field id="profile_name" displayName="Profile Name" displayType="Text" tooltip="Display name on Facebook" />
+    <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current profile status (New → Warming Up → Active → Checkpoint → Cooldown → Banned)" />
+    <field id="gender_category_id" displayName="Gender" displayType="SingleSelect" tooltip="Profile gender (Male, Female)" />
+    <field id="location_category_id" displayName="Location" displayType="SingleSelect" tooltip="Profile location region (US, EU, Other)" />
+    <field id="actions_last_24h" displayName="Actions (24h)" displayType="Integer" tooltip="Rolling count of actions in the last 24 hours" />
+    <field id="max_daily_actions" displayName="Max Daily" displayType="Integer" tooltip="Maximum comments this profile can post per 24-hour period" />
+
+    <rowSnapshots>
+      <snapshot id="profiles_row_snapshot_1"
+                name="Comment Volume"
+                type="Row Snapshot"
+                displayType="Row Snapshot"
+                show_delta="TRUE"
+                delta_window="WoW"
+                version="PROTOTYPE" />
+    </rowSnapshots>
+
+    <!-- Optional list fields (uncomment to include) -->
+    <!-- <field id="age_range_category_id" displayName="Age Range" displayType="SingleSelect" tooltip="Profile age range bracket" /> -->
+    <!-- <field id="supplier_id" displayName="Supplier" tooltip="Profile supplier company" /> -->
+    <!-- There are no additional fields -->
+  </component>
+</page>

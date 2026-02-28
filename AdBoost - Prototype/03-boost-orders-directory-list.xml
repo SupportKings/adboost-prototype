@@ -1,0 +1,89 @@
+<!-- =========================
+     BOOST_ORDERS - DIRECTORY LIST VIEW
+     ========================= -->
+
+<!-- Page Summary for Boost Orders
+List Fields:
+– order_number
+– company_id (lookup → companies.full_name)
+– client_ad_id (lookup → client_ads.product_type)
+– engagement_type_category_id
+– comments_requested
+– status_category_id
+
+KPIs (prototype only):
+– Open Tasks: Orders not yet Complete (status < 1000)
+– Status: Distribution by boost_order_status
+– Trends: New orders per week
+-->
+
+<!-- Process Remarks
+This is the fulfillment pipeline view. Team filters by status to see what's Queued, In Progress, or Blocked. They drill into individual orders to manage comment delivery.
+-->
+
+<page name="boost_ordersList" layout="DirectoryList" displayName="Boost Orders">
+
+  <kpis>
+    <kpi id="boost_orders_open_tasks_1"
+         name="Orders Awaiting Fulfillment"
+         type="Incomplete Task Count"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="boost_orders_status_1"
+         name="Order Status Breakdown"
+         type="Status Value"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="boost_orders_trend_1"
+         name="Orders Placed per Week"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Week vs Count of New Orders"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <component
+    name="boost_ordersList"
+    layout="ListView"
+    table_id="boost_orders"
+    createButton="VISIBLE"
+    editType="DETAILS"
+  >
+    <field id="order_number" displayName="Order #" displayType="Text" tooltip="Human-readable order reference (e.g., BO-10042)" />
+    <field id="company_id" displayName="Company" enableInlineEdit="FALSE" tooltip="Client who placed this order">
+      <lookup>
+        <ref table_id="companies" field_id="full_name" />
+      </lookup>
+    </field>
+    <field id="client_ad_id" displayName="Ad" enableInlineEdit="FALSE" tooltip="Which ad this order targets">
+      <lookup>
+        <ref table_id="client_ads" field_id="product_type" />
+      </lookup>
+    </field>
+    <field id="engagement_type_category_id" displayName="Engagement Type" displayType="SingleSelect" tooltip="Positive, Neg-to-Pos Chain, or Objection Thread" />
+    <field id="comments_requested" displayName="Comments" displayType="Integer" tooltip="Number of comments ordered" />
+    <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current fulfillment status" />
+
+    <rowSnapshots>
+      <snapshot id="boost_orders_row_snapshot_1"
+                name="Comments Delivered"
+                type="Row Snapshot"
+                displayType="Row Snapshot"
+                show_delta="TRUE"
+                delta_window="WoW"
+                version="PROTOTYPE" />
+    </rowSnapshots>
+
+    <!-- Optional list fields (uncomment to include) -->
+    <!-- <field id="company_purchase_id" displayName="Credit Pool" tooltip="Which subscription pool this draws from" /> -->
+    <!-- There are no additional fields -->
+  </component>
+</page>

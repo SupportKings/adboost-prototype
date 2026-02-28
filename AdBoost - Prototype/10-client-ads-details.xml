@@ -1,0 +1,162 @@
+<!-- =========================
+     CLIENT_ADS – DETAILS PAGE
+     ========================= -->
+
+<!-- Page Summary for Client Ads
+Fields:
+
+Ad Info
+– company_id (lookup → companies.full_name)
+– ad_url
+– ad_platform_id
+– product_type
+– niche_category_id
+– target_audience_description
+
+Status & Monitoring
+– status_category_id
+– monitoring_enabled
+– auto_hide_negative
+– auto_respond_positive
+– auto_respond_url
+
+Notes
+– internal_notes
+
+Child Tables:
+– boost_orders: Orders to place comments on this ad
+– comments: All comments on this ad (scheduled + monitored)
+– ad_metrics: Periodic CPM/engagement snapshots
+-->
+
+<!-- Process Remarks
+This is the ad-level hub. Team reviews ad details, manages monitoring config, and drills into orders, comments, and metrics. The metrics tab is key for proving ROI to clients — before/after CPM comparison.
+-->
+
+<!-- Navigation Path
+Client Ads List → Client Ad Detail
+OR Companies List → Company Detail → Ads Tab → Client Ad Detail
+-->
+
+<page
+  name="client_adsDetails"
+  layout="Details"
+  displayName="Client Ad Detail"
+  mainFieldIDs="product_type,status_category_id"
+>
+
+  <pageSection
+    name="client_ads_main_fields"
+    layout="fields"
+    table_id="client_ads"
+  >
+    <subSection name="ad_info" displayName="Ad Info">
+      <field id="company_id" displayName="Company" tooltip="Client who submitted this ad">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="companies" field_id="full_name" />
+        </lookup>
+      </field>
+      <field id="ad_url" displayName="Ad URL" displayType="URL" tooltip="Facebook ad URL" />
+      <field id="ad_platform_id" displayName="Meta Ad ID" displayType="Text" tooltip="Meta ad ID extracted from URL (for API calls)" />
+      <field id="product_type" displayName="Product Type" displayType="Text" tooltip="What the ad is selling" />
+      <field id="niche_category_id" displayName="Niche" displayType="SingleSelect" tooltip="Ad niche category" />
+      <field id="target_audience_description" displayName="Target Audience" displayType="Text" tooltip="Free-text description of who this ad targets" />
+    </subSection>
+
+    <subSection name="status_monitoring" displayName="Status &amp; Monitoring">
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Active, Paused, or Archived" />
+      <field id="monitoring_enabled" displayName="Monitoring Enabled" displayType="Text" tooltip="Is Offer 1 sentiment analysis enabled?" />
+      <field id="auto_hide_negative" displayName="Auto-Hide Negative" displayType="Text" tooltip="Should negative comments be auto-hidden?" />
+      <field id="auto_respond_positive" displayName="Auto-Respond Positive" displayType="Text" tooltip="Should positive/neutral comments get auto-response?" />
+      <field id="auto_respond_url" displayName="Auto-Respond URL" displayType="URL" tooltip="Product URL to include in auto-responses" />
+    </subSection>
+
+    <subSection name="notes" displayName="Notes">
+      <field id="internal_notes" displayName="Internal Notes" displayType="Text" tooltip="Private team notes about this ad" />
+    </subSection>
+  </pageSection>
+
+  <!-- ===== PROTOTYPE ONLY: Metrics Section ===== -->
+  <pageSection type="metrics" name="Metrics">
+    <kpi id="client_ads_detail_kpi_1"
+         name="CPM Over Time"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Snapshot Date vs CPM"
+         version="PROTOTYPE" />
+    <kpi id="client_ads_detail_kpi_2"
+         name="Engagement Rate Over Time"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Snapshot Date vs Engagement Rate"
+         version="PROTOTYPE" />
+  </pageSection>
+  <!-- ===== END PROTOTYPE ONLY ===== -->
+
+  <!-- ===== Child Tab: Boost Orders ===== -->
+  <pageSection
+    name="client_ads_child_tab_boost_orders"
+    layout="child_tab"
+    displayName="Boost Orders"
+  >
+    <component
+      name="boost_orders_list"
+      layout="ListView"
+      table_id="boost_orders"
+      createButton="VISIBLE"
+      editType="DETAILS"
+    >
+      <field id="order_number" displayName="Order #" displayType="Text" enableInlineEdit="FALSE" tooltip="Human-readable order reference" />
+      <field id="engagement_type_category_id" displayName="Engagement Type" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Type of engagement ordered" />
+      <field id="comments_requested" displayName="Comments" displayType="Integer" enableInlineEdit="FALSE" tooltip="Number of comments ordered" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Current fulfillment status" />
+    </component>
+  </pageSection>
+
+  <!-- ===== Child Tab: Comments ===== -->
+  <pageSection
+    name="client_ads_child_tab_comments"
+    layout="child_tab"
+    displayName="Comments"
+  >
+    <component
+      name="comments_list"
+      layout="ListView"
+      table_id="comments"
+      createButton="VISIBLE"
+      editType="DETAILS"
+    >
+      <field id="profile_id" displayName="Profile" enableInlineEdit="FALSE" tooltip="Which bot profile posted this comment">
+        <lookup>
+          <ref table_id="profiles" field_id="profile_name" />
+        </lookup>
+      </field>
+      <field id="source_type_category_id" displayName="Source" displayType="SingleSelect" enableInlineEdit="FALSE" tooltip="Scheduled, Monitored, or Response" />
+      <field id="comment_text" displayName="Comment" displayType="Text" enableInlineEdit="FALSE" tooltip="Comment content" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Current comment status" />
+      <field id="sentiment_category_id" displayName="Sentiment" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Positive, Neutral, Negative, Ambiguous" />
+    </component>
+  </pageSection>
+
+  <!-- ===== Child Tab: Ad Metrics ===== -->
+  <pageSection
+    name="client_ads_child_tab_ad_metrics"
+    layout="child_tab"
+    displayName="Metrics"
+  >
+    <component
+      name="ad_metrics_list"
+      layout="ListView"
+      table_id="ad_metrics"
+      createButton="VISIBLE"
+      editType="MODAL"
+    >
+      <field id="snapshot_date" displayName="Date" displayType="DateOnly" enableInlineEdit="FALSE" tooltip="Date of this metric snapshot" />
+      <field id="cpm" displayName="CPM" displayType="Float" enableInlineEdit="FALSE" tooltip="Cost per thousand impressions" />
+      <field id="engagement_rate" displayName="Engagement" displayType="Percentage" enableInlineEdit="FALSE" tooltip="Overall engagement rate" />
+      <field id="impressions" displayName="Impressions" displayType="Integer" enableInlineEdit="FALSE" tooltip="Total impressions" />
+      <field id="spend" displayName="Spend" displayType="Currency" enableInlineEdit="FALSE" tooltip="Ad spend for this period" />
+    </component>
+  </pageSection>
+
+</page>

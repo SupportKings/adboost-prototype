@@ -21,7 +21,7 @@ import {
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-import { ArrowLeft, InboxIcon, Users } from "lucide-react";
+import { ArrowLeft, Building2, InboxIcon, Shield, Users, Zap } from "lucide-react";
 import AppBranding from "./app-branding";
 import { NavMain } from "./nav-main";
 import { SidebarItemComponent } from "./sidebar-item";
@@ -87,14 +87,30 @@ export function AppSidebar({
 	const data = {
 		navMain: [
 			{
-				title: "Clients",
+				title: "CRM",
 				url: "#",
-				icon: Users,
+				icon: Building2,
 				items: [
-					{
-						title: "Clients",
-						url: "/dashboard/clients",
-					},
+					{ title: "Companies", url: "/dashboard/companies" },
+					{ title: "Requests", url: "/dashboard/requests" },
+				],
+			},
+			{
+				title: "Fulfillment",
+				url: "#",
+				icon: Zap,
+				items: [
+					{ title: "Boost Orders", url: "/dashboard/boost-orders" },
+					{ title: "Comments", url: "/dashboard/comments" },
+				],
+			},
+			{
+				title: "Infrastructure",
+				url: "#",
+				icon: Shield,
+				items: [
+					{ title: "Profiles", url: "/dashboard/profiles" },
+					{ title: "Client Ads", url: "/dashboard/client-ads" },
 				],
 			},
 		],

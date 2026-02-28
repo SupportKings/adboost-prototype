@@ -1,0 +1,127 @@
+<!-- =========================
+     COMMENTS – DETAILS PAGE
+     ========================= -->
+
+<!-- Page Summary for Comments
+Fields:
+
+Comment Context
+– client_ad_id (lookup → client_ads.product_type, client_ads.ad_url)
+– boost_order_id (lookup → boost_orders.order_number)
+– profile_id (lookup → profiles.profile_name)
+– source_type_category_id
+
+Content
+– comment_text
+– meta_comment_id
+– commenter_name
+
+Status & Classification
+– status_category_id
+– sentiment_category_id
+– action_category_id
+– fulfillment_method_category_id
+
+Relationships
+– response_comment_id (self-ref → comments.comment_text)
+– parent_comment_id (self-ref → comments.comment_text)
+
+Scheduling
+– scheduled_at
+– detected_at
+
+Notes
+– internal_notes
+
+Child Tables: None
+-->
+
+<!-- Process Remarks
+Team drills into a comment to see full context — which ad, which order, which profile. For monitored comments, they check sentiment and decide on action. For scheduled comments, they verify content quality and posting schedule.
+-->
+
+<!-- Navigation Path
+Comments List → Comment Detail
+OR Boost Orders Detail → Comments Tab → Comment Detail
+-->
+
+<page
+  name="commentsDetails"
+  layout="Details"
+  displayName="Comment Detail"
+  mainFieldIDs="comment_text,status_category_id"
+>
+
+  <pageSection
+    name="comments_main_fields"
+    layout="fields"
+    table_id="comments"
+  >
+    <subSection name="comment_context" displayName="Comment Context">
+      <field id="client_ad_id" displayName="Ad" tooltip="Which ad this comment relates to">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="client_ads" field_id="product_type" />
+          <ref table_id="client_ads" field_id="ad_url" />
+        </lookup>
+      </field>
+      <field id="boost_order_id" displayName="Boost Order" tooltip="Which order this comment fulfills (scheduled only)">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="boost_orders" field_id="order_number" />
+        </lookup>
+      </field>
+      <field id="profile_id" displayName="Profile" tooltip="Which bot profile posted or will post this comment">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="profiles" field_id="profile_name" />
+        </lookup>
+      </field>
+      <field id="source_type_category_id" displayName="Source Type" displayType="SingleSelect" tooltip="Scheduled (outbound), Monitored (inbound), or Response" />
+    </subSection>
+
+    <subSection name="content" displayName="Content">
+      <field id="comment_text" displayName="Comment Text" displayType="Text" tooltip="Comment content (AI-generated for scheduled; captured for monitored)" />
+      <field id="meta_comment_id" displayName="Meta Comment ID" displayType="Text" tooltip="Facebook comment ID (after posting or on detection)" />
+      <field id="commenter_name" displayName="Commenter Name" displayType="Text" tooltip="Who left the comment (for monitored external comments)" />
+    </subSection>
+
+    <subSection name="status_classification" displayName="Status &amp; Classification">
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current comment status (Queued → Scheduled → Posting → Posted)" />
+      <field id="sentiment_category_id" displayName="Sentiment" displayType="SingleSelect" tooltip="Positive, Neutral, Negative, or Ambiguous" />
+      <field id="action_category_id" displayName="Action" displayType="SingleSelect" tooltip="Auto-Hidden, Auto-Responded, Flagged for Review, No Action" />
+      <field id="fulfillment_method_category_id" displayName="Fulfillment Method" displayType="SingleSelect" tooltip="Automated or Manual VA (scheduled comments only)" />
+    </subSection>
+
+    <subSection name="relationships" displayName="Relationships">
+      <field id="response_comment_id" displayName="Response To" tooltip="If this comment was responded to, the response comment record">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="comments" field_id="comment_text" />
+        </lookup>
+      </field>
+      <field id="parent_comment_id" displayName="Parent Comment" tooltip="If this is a reply, the original comment it responds to">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="comments" field_id="comment_text" />
+        </lookup>
+      </field>
+    </subSection>
+
+    <subSection name="scheduling" displayName="Scheduling">
+      <field id="scheduled_at" displayName="Scheduled At" displayType="DateTime" tooltip="When this comment is planned to be posted (scheduled only)" />
+      <field id="detected_at" displayName="Detected At" displayType="DateTime" tooltip="When the system found this comment (monitored only)" />
+    </subSection>
+
+    <subSection name="notes" displayName="Notes">
+      <field id="internal_notes" displayName="Internal Notes" displayType="Text" tooltip="Private team notes about this comment" />
+    </subSection>
+  </pageSection>
+
+  <!-- ===== PROTOTYPE ONLY: Metrics Section ===== -->
+  <pageSection type="metrics" name="Metrics">
+    <kpi id="comments_detail_kpi_1"
+         name="Thread Activity"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Day vs Count of Related Comments"
+         version="PROTOTYPE" />
+  </pageSection>
+  <!-- ===== END PROTOTYPE ONLY ===== -->
+
+</page>

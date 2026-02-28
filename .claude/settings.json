@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bunx tsc --noEmit)",
+      "Bash(bunx tsc --noEmit --skipLibCheck)",
+      "Bash(bun --version)",
+      "Bash(bun install)",
+      "Bash(bunx biome check --write apps/web/src/queries/getUser.ts apps/web/src/middleware.ts apps/web/src/features/auth/components/sign-in-form.tsx apps/web/src/components/sidebar/nav-user.tsx)"
+    ]
+  }
+}

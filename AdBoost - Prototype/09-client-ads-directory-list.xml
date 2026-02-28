@@ -1,0 +1,85 @@
+<!-- =========================
+     CLIENT_ADS - DIRECTORY LIST VIEW
+     ========================= -->
+
+<!-- Page Summary for Client Ads
+List Fields:
+– company_id (lookup → companies.full_name)
+– ad_url
+– product_type
+– niche_category_id
+– status_category_id
+– monitoring_enabled
+
+KPIs (prototype only):
+– Open Tasks: Active ads with no boost orders
+– Status: Distribution by ad status
+– Trends: New ads submitted per week
+-->
+
+<!-- Process Remarks
+Team uses this to see all ads across all clients. Common filters: by company (to see one client's ads), by niche (for profile matching), by monitoring status (Offer 1 clients), and by status (Active vs Paused).
+-->
+
+<page name="client_adsList" layout="DirectoryList" displayName="Client Ads">
+
+  <kpis>
+    <kpi id="client_ads_open_tasks_1"
+         name="Active Ads Without Orders"
+         type="Incomplete Task Count"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="client_ads_status_1"
+         name="Ad Status Breakdown"
+         type="Status Value"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="client_ads_trend_1"
+         name="New Ads per Week"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Week vs Count of New Ads"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <component
+    name="client_adsList"
+    layout="ListView"
+    table_id="client_ads"
+    createButton="VISIBLE"
+    editType="DETAILS"
+  >
+    <field id="company_id" displayName="Company" enableInlineEdit="FALSE" tooltip="Client who submitted this ad">
+      <lookup>
+        <ref table_id="companies" field_id="full_name" />
+      </lookup>
+    </field>
+    <field id="ad_url" displayName="Ad URL" displayType="URL" tooltip="Facebook ad URL" />
+    <field id="product_type" displayName="Product" displayType="Text" tooltip="What the ad is selling" />
+    <field id="niche_category_id" displayName="Niche" displayType="SingleSelect" tooltip="Ad niche category (E-commerce, SaaS, Health/Fitness, etc.)" />
+    <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Active, Paused, or Archived" />
+    <field id="monitoring_enabled" displayName="Monitoring" displayType="Text" tooltip="Is Offer 1 sentiment monitoring enabled for this ad?" />
+
+    <rowSnapshots>
+      <snapshot id="client_ads_row_snapshot_1"
+                name="CPM Change"
+                type="Row Snapshot"
+                displayType="Row Snapshot"
+                show_delta="TRUE"
+                delta_window="WoW"
+                version="PROTOTYPE" />
+    </rowSnapshots>
+
+    <!-- Optional list fields (uncomment to include) -->
+    <!-- <field id="ad_platform_id" displayName="Meta Ad ID" displayType="Text" tooltip="Meta ad ID extracted from URL" /> -->
+    <!-- There are no additional fields -->
+  </component>
+</page>

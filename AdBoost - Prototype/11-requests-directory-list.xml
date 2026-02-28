@@ -1,0 +1,85 @@
+<!-- =========================
+     REQUESTS - DIRECTORY LIST VIEW
+     ========================= -->
+
+<!-- Page Summary for Requests
+List Fields:
+– request_number
+– company_id (lookup → companies.full_name)
+– title
+– request_type_category_id
+– priority_category_id
+– status_category_id
+
+KPIs (prototype only):
+– Open Tasks: Requests not yet Resolved (status < 1000)
+– Status: Distribution by request_status
+– Trends: New requests per week
+-->
+
+<!-- Process Remarks
+This is the support queue. Team filters by status (New, In Progress, Waiting on Client) and priority (Urgent first) to manage their workload. They drill into individual requests for full details and resolution.
+-->
+
+<page name="requestsList" layout="DirectoryList" displayName="Requests">
+
+  <kpis>
+    <kpi id="requests_open_tasks_1"
+         name="Open Requests"
+         type="Incomplete Task Count"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="requests_status_1"
+         name="Request Status Breakdown"
+         type="Status Value"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="requests_trend_1"
+         name="New Requests per Week"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Week vs Count of New Requests"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <component
+    name="requestsList"
+    layout="ListView"
+    table_id="requests"
+    createButton="VISIBLE"
+    editType="DETAILS"
+  >
+    <field id="request_number" displayName="Request #" displayType="Text" tooltip="Human-readable request reference (e.g., REQ-10042)" />
+    <field id="company_id" displayName="Company" enableInlineEdit="FALSE" tooltip="Client this request is for (nullable for internal-only)">
+      <lookup>
+        <ref table_id="companies" field_id="full_name" />
+      </lookup>
+    </field>
+    <field id="title" displayName="Title" displayType="Text" tooltip="Brief description of the request" />
+    <field id="request_type_category_id" displayName="Type" displayType="SingleSelect" tooltip="Support, Bug, Feature Request, Profile Issue" />
+    <field id="priority_category_id" displayName="Priority" displayType="SingleSelect" tooltip="Low, Normal, or Urgent" />
+    <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current request status" />
+
+    <rowSnapshots>
+      <snapshot id="requests_row_snapshot_1"
+                name="Avg Resolution Time"
+                type="Row Snapshot"
+                displayType="Row Snapshot"
+                show_delta="TRUE"
+                delta_window="WoW"
+                version="PROTOTYPE" />
+    </rowSnapshots>
+
+    <!-- Optional list fields (uncomment to include) -->
+    <!-- <field id="source_category_id" displayName="Source" displayType="SingleSelect" tooltip="Portal, DM, Email, Internal Discovery" /> -->
+    <!-- There are no additional fields -->
+  </component>
+</page>

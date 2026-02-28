@@ -1,0 +1,106 @@
+<!-- =========================
+     REQUESTS – DETAILS PAGE
+     ========================= -->
+
+<!-- Page Summary for Requests
+Fields:
+
+Request Info
+– request_number
+– company_id (lookup → companies.full_name)
+– request_type_category_id
+– source_category_id
+
+Raised By
+– raised_by_type
+– raised_by_id
+
+Details
+– title
+– description
+– priority_category_id
+– status_category_id
+
+Related Entity
+– related_entity_type
+– related_entity_id
+
+Resolution
+– resolution
+
+Notes
+– internal_notes
+
+Child Tables: None
+-->
+
+<!-- Process Remarks
+Team drills into a request to read the full description, update status as work progresses, link to related entities (ads, orders, profiles), and document the resolution. The raised_by fields help identify who submitted the request — either a client contact or internal team member.
+-->
+
+<!-- Navigation Path
+Requests List → Request Detail
+OR Companies List → Company Detail → Requests Tab → Request Detail
+-->
+
+<page
+  name="requestsDetails"
+  layout="Details"
+  displayName="Request Detail"
+  mainFieldIDs="request_number,title,status_category_id"
+>
+
+  <pageSection
+    name="requests_main_fields"
+    layout="fields"
+    table_id="requests"
+  >
+    <subSection name="request_info" displayName="Request Info">
+      <field id="request_number" displayName="Request #" displayType="Text" tooltip="Human-readable request reference (e.g., REQ-10042)" />
+      <field id="company_id" displayName="Company" tooltip="Client this request is for (nullable for internal-only)">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="companies" field_id="full_name" />
+        </lookup>
+      </field>
+      <field id="request_type_category_id" displayName="Request Type" displayType="SingleSelect" tooltip="Support, Bug, Feature Request, Profile Issue" />
+      <field id="source_category_id" displayName="Source" displayType="SingleSelect" tooltip="Portal, DM, Email, Internal Discovery" />
+    </subSection>
+
+    <subSection name="raised_by" displayName="Raised By">
+      <field id="raised_by_type" displayName="Raised By Type" displayType="Text" tooltip="'contact' or 'internal_team'" />
+      <field id="raised_by_id" displayName="Raised By" displayType="Text" tooltip="ID of the contact or internal team member who raised this" />
+      <field id="priority_category_id" displayName="Priority" displayType="SingleSelect" tooltip="Low, Normal, or Urgent" />
+    </subSection>
+
+    <subSection name="details" displayName="Details">
+      <field id="title" displayName="Title" displayType="Text" tooltip="Brief description of the request" />
+      <field id="description" displayName="Description" displayType="Text" tooltip="Full details of the request" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current request status (New → In Progress → Waiting on Client → Resolved)" />
+    </subSection>
+
+    <subSection name="related_entity" displayName="Related Entity">
+      <field id="related_entity_type" displayName="Related Entity Type" displayType="Text" tooltip="Optional link to related table (client_ads, boost_orders, profiles)" />
+      <field id="related_entity_id" displayName="Related Entity" displayType="Text" tooltip="ID of the related record" />
+    </subSection>
+
+    <subSection name="resolution" displayName="Resolution">
+      <field id="resolution" displayName="Resolution" displayType="Text" tooltip="The answer or outcome of this request" />
+    </subSection>
+
+    <subSection name="notes" displayName="Notes">
+      <field id="internal_notes" displayName="Internal Notes" displayType="Text" tooltip="Private team notes about this request" />
+    </subSection>
+  </pageSection>
+
+  <!-- ===== PROTOTYPE ONLY: Metrics Section ===== -->
+  <pageSection type="metrics" name="Metrics">
+    <kpi id="requests_detail_kpi_1"
+         name="Time to Resolution"
+         type="Trend"
+         displayType="Bar Chart"
+         axesSummary="Request Type vs Avg Days to Resolve"
+         version="PROTOTYPE" />
+  </pageSection>
+  <!-- ===== END PROTOTYPE ONLY ===== -->
+
+</page>

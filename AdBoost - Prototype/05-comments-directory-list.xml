@@ -1,0 +1,90 @@
+<!-- =========================
+     COMMENTS - DIRECTORY LIST VIEW
+     ========================= -->
+
+<!-- Page Summary for Comments
+List Fields:
+– client_ad_id (lookup → client_ads.product_type)
+– profile_id (lookup → profiles.profile_name)
+– source_type_category_id
+– comment_text
+– status_category_id
+– sentiment_category_id
+
+KPIs (prototype only):
+– Open Tasks: Comments not yet Posted (status < 1000)
+– Status: Distribution by comment_status
+– Trends: Comments posted per day
+-->
+
+<!-- Process Remarks
+This is the operational command center for comment activity. Team members filter by source type to see scheduled outbound comments vs monitored inbound comments. They filter by status to find queued, blocked, or failed comments that need attention. Sentiment filter helps triage monitored comments.
+-->
+
+<page name="commentsList" layout="DirectoryList" displayName="Comments">
+
+  <kpis>
+    <kpi id="comments_open_tasks_1"
+         name="Comments Awaiting Posting"
+         type="Incomplete Task Count"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="comments_status_1"
+         name="Comment Status Breakdown"
+         type="Status Value"
+         displayType="Single Value"
+         axesSummary="none"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <kpis>
+    <kpi id="comments_trend_1"
+         name="Comments Posted per Day"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Day vs Count of Posted Comments"
+         version="PROTOTYPE" />
+  </kpis>
+
+  <component
+    name="commentsList"
+    layout="ListView"
+    table_id="comments"
+    createButton="VISIBLE"
+    editType="DETAILS"
+  >
+    <field id="client_ad_id" displayName="Ad" enableInlineEdit="FALSE" tooltip="Which ad this comment relates to">
+      <lookup>
+        <ref table_id="client_ads" field_id="product_type" />
+      </lookup>
+    </field>
+    <field id="profile_id" displayName="Profile" enableInlineEdit="FALSE" tooltip="Which bot profile posted or will post this comment">
+      <lookup>
+        <ref table_id="profiles" field_id="profile_name" />
+      </lookup>
+    </field>
+    <field id="source_type_category_id" displayName="Source" displayType="SingleSelect" tooltip="Scheduled (outbound), Monitored (inbound), or Response" />
+    <field id="comment_text" displayName="Comment" displayType="Text" tooltip="Comment content (AI-generated or captured)" />
+    <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current comment status" />
+    <field id="sentiment_category_id" displayName="Sentiment" displayType="SingleSelect" tooltip="Positive, Neutral, Negative, or Ambiguous" />
+
+    <rowSnapshots>
+      <snapshot id="comments_row_snapshot_1"
+                name="Daily Comment Volume"
+                type="Row Snapshot"
+                displayType="Row Snapshot"
+                show_delta="TRUE"
+                delta_window="DoD"
+                version="PROTOTYPE" />
+    </rowSnapshots>
+
+    <!-- Optional list fields (uncomment to include) -->
+    <!-- <field id="action_category_id" displayName="Action" displayType="SingleSelect" tooltip="Auto-Hidden, Auto-Responded, Flagged, No Action" /> -->
+    <!-- <field id="scheduled_at" displayName="Scheduled At" displayType="DateTime" tooltip="When this comment is planned to be posted" /> -->
+    <!-- There are no additional fields -->
+  </component>
+</page>

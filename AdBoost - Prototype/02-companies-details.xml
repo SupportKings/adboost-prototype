@@ -1,0 +1,278 @@
+<!-- =========================
+     COMPANIES – DETAILS PAGE
+     ========================= -->
+
+<!-- Page Summary for Companies
+Fields:
+
+Company Info
+– full_name
+– email
+– phone
+– website
+
+Classification
+– is_client
+– is_vendor
+– status_category_id
+– source_category_id
+– vendor_type_category_id
+
+Meta Integration
+– meta_account_connected
+– meta_access_token
+– whop_customer_id
+
+Notes
+– internal_notes
+
+Child Tables:
+– contacts: People at this client company
+– client_ads: Ads submitted by this client for boosting/monitoring
+– boost_orders: Orders to place comments on client ads
+– company_purchases: Active subscriptions and credit pools
+– payments: Money in from client, money out to vendors
+– requests: Support tickets related to this client
+– account_assignments: Which team members own this client
+-->
+
+<!-- Process Remarks
+This is the main client hub. Team members come here to review a client's full picture — their ads, active orders, subscription status, payment history, and support tickets. They also manage contacts and account assignments from here.
+-->
+
+<!-- Navigation Path
+Companies List → Company Detail
+-->
+
+<page
+  name="companiesDetails"
+  layout="Details"
+  displayName="Company Detail"
+  mainFieldIDs="full_name,status_category_id"
+>
+
+  <!-- ===== Main Fields Section ===== -->
+  <pageSection
+    name="companies_main_fields"
+    layout="fields"
+    table_id="companies"
+  >
+    <subSection name="company_info" displayName="Company Info">
+      <field id="full_name" displayName="Company Name" displayType="Text" tooltip="Client or vendor company name" />
+      <field id="email" displayName="Email" displayType="Email" tooltip="Primary contact email address" />
+      <field id="phone" displayName="Phone" displayType="Phone" tooltip="Primary contact phone number" />
+      <field id="website" displayName="Website" displayType="URL" tooltip="Company website URL" />
+    </subSection>
+
+    <subSection name="classification" displayName="Classification">
+      <field id="is_client" displayName="Client" displayType="Text" tooltip="Is this company an Ad Boost client?" />
+      <field id="is_vendor" displayName="Vendor" displayType="Text" tooltip="Is this a vendor (profile supplier, proxy provider, LLM provider)?" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" tooltip="Current onboarding/lifecycle stage" />
+      <field id="source_category_id" displayName="Source" displayType="SingleSelect" tooltip="How this company was acquired" />
+      <field id="vendor_type_category_id" displayName="Vendor Type" displayType="SingleSelect" tooltip="Type of vendor if is_vendor is true" />
+    </subSection>
+
+    <subSection name="meta_integration" displayName="Meta Integration">
+      <field id="meta_account_connected" displayName="Meta Connected" displayType="Text" tooltip="Whether the client has completed OAuth to Meta Ads Manager" />
+      <field id="meta_access_token" displayName="Meta Access Token" displayType="Text" tooltip="Encrypted OAuth token for Meta API access" />
+      <field id="whop_customer_id" displayName="Whop Customer ID" displayType="Text" tooltip="External ID from Whop billing platform" />
+    </subSection>
+
+    <subSection name="notes" displayName="Notes">
+      <field id="internal_notes" displayName="Internal Notes" displayType="Text" tooltip="Private team notes about this company" />
+    </subSection>
+  </pageSection>
+
+  <!-- ===== PROTOTYPE ONLY: Metrics Section ===== -->
+  <pageSection type="metrics" name="Metrics">
+    <kpi id="companies_detail_kpi_1"
+         name="Monthly Revenue from Client"
+         type="Trend"
+         displayType="Line Chart"
+         axesSummary="Month vs Total Payment Amount"
+         version="PROTOTYPE" />
+    <kpi id="companies_detail_kpi_2"
+         name="Boost Orders by Status"
+         type="Trend"
+         displayType="Bar Chart"
+         axesSummary="Status vs Count of Boost Orders"
+         version="PROTOTYPE" />
+  </pageSection>
+  <!-- ===== END PROTOTYPE ONLY ===== -->
+
+  <!-- ===== Child Tab: Contacts ===== -->
+  <pageSection
+    name="companies_child_tab_contacts"
+    layout="child_tab"
+    displayName="Contacts"
+  >
+    <component
+      name="contacts_list"
+      layout="ListView"
+      table_id="contacts"
+      createButton="VISIBLE"
+      editType="MODAL"
+    >
+      <field id="full_name" displayName="Name" displayType="Text" enableInlineEdit="TRUE" tooltip="Contact person's full name" />
+      <field id="email" displayName="Email" displayType="Email" enableInlineEdit="TRUE" tooltip="Contact email address" />
+      <field id="phone" displayName="Phone" displayType="Phone" enableInlineEdit="TRUE" tooltip="Contact phone number" />
+      <field id="role_category_id" displayName="Role" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Contact's role at the company (Owner, Ad Manager, Billing Contact)" />
+      <field id="is_primary" displayName="Primary" displayType="Text" enableInlineEdit="TRUE" tooltip="Is this the main point of contact?" />
+    </component>
+
+    <page
+      name="contactsChildForm"
+      layout="Create"
+      table_id="contacts"
+      displayName="Create Contact"
+    >
+      <field id="company_id" displayName="Company" tooltip="Auto-prefilled from parent" prefilledFromParent="true">
+        <lookup enableInlineCreate="FALSE">
+          <ref table_id="companies" field_id="full_name" />
+        </lookup>
+      </field>
+      <field id="full_name" displayName="Name" displayType="Text" tooltip="Contact person's full name" />
+      <field id="email" displayName="Email" displayType="Email" tooltip="Contact email address" />
+      <field id="phone" displayName="Phone" displayType="Phone" tooltip="Contact phone number" />
+      <field id="role_category_id" displayName="Role" displayType="SingleSelect" tooltip="Contact's role at the company" />
+      <field id="is_primary" displayName="Primary Contact" displayType="Text" tooltip="Is this the main point of contact?" />
+      <field id="internal_notes" displayName="Notes" displayType="Text" tooltip="Private notes about this contact" />
+    </page>
+  </pageSection>
+
+  <!-- ===== Child Tab: Client Ads ===== -->
+  <pageSection
+    name="companies_child_tab_client_ads"
+    layout="child_tab"
+    displayName="Ads"
+  >
+    <component
+      name="client_ads_list"
+      layout="ListView"
+      table_id="client_ads"
+      createButton="VISIBLE"
+      editType="DETAILS"
+    >
+      <field id="ad_url" displayName="Ad URL" displayType="URL" enableInlineEdit="FALSE" tooltip="Facebook ad URL" />
+      <field id="product_type" displayName="Product" displayType="Text" enableInlineEdit="TRUE" tooltip="What the ad is selling" />
+      <field id="niche_category_id" displayName="Niche" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Ad niche category" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Active, Paused, or Archived" />
+      <field id="monitoring_enabled" displayName="Monitoring" displayType="Text" enableInlineEdit="TRUE" tooltip="Is Offer 1 sentiment monitoring enabled?" />
+    </component>
+  </pageSection>
+
+  <!-- ===== Child Tab: Boost Orders ===== -->
+  <pageSection
+    name="companies_child_tab_boost_orders"
+    layout="child_tab"
+    displayName="Boost Orders"
+  >
+    <component
+      name="boost_orders_list"
+      layout="ListView"
+      table_id="boost_orders"
+      createButton="VISIBLE"
+      editType="DETAILS"
+    >
+      <field id="order_number" displayName="Order #" displayType="Text" enableInlineEdit="FALSE" tooltip="Human-readable order reference" />
+      <field id="client_ad_id" displayName="Ad" enableInlineEdit="FALSE" tooltip="Which ad this order is for">
+        <lookup>
+          <ref table_id="client_ads" field_id="product_type" />
+        </lookup>
+      </field>
+      <field id="engagement_type_category_id" displayName="Engagement Type" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Type of engagement ordered" />
+      <field id="comments_requested" displayName="Comments" displayType="Integer" enableInlineEdit="FALSE" tooltip="Number of comments ordered" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Current fulfillment status" />
+    </component>
+  </pageSection>
+
+  <!-- ===== Child Tab: Subscriptions ===== -->
+  <pageSection
+    name="companies_child_tab_company_purchases"
+    layout="child_tab"
+    displayName="Subscriptions"
+  >
+    <component
+      name="company_purchases_list"
+      layout="ListView"
+      table_id="company_purchases"
+      createButton="VISIBLE"
+      editType="DETAILS"
+    >
+      <field id="offer_id" displayName="Offer" enableInlineEdit="FALSE" tooltip="Subscription tier">
+        <lookup>
+          <ref table_id="offers" field_id="name" />
+        </lookup>
+      </field>
+      <field id="capacity_total" displayName="Credits" displayType="Integer" enableInlineEdit="FALSE" tooltip="Total credits for this billing period" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Subscription status" />
+      <field id="start_date" displayName="Start" displayType="DateOnly" enableInlineEdit="FALSE" tooltip="Billing period start date" />
+      <field id="end_date" displayName="End" displayType="DateOnly" enableInlineEdit="FALSE" tooltip="Billing period end date" />
+    </component>
+  </pageSection>
+
+  <!-- ===== Child Tab: Payments ===== -->
+  <pageSection
+    name="companies_child_tab_payments"
+    layout="child_tab"
+    displayName="Payments"
+  >
+    <component
+      name="payments_list"
+      layout="ListView"
+      table_id="payments"
+      createButton="VISIBLE"
+      editType="MODAL"
+    >
+      <field id="direction_category_id" displayName="Direction" displayType="SingleSelect" enableInlineEdit="FALSE" tooltip="Inbound (from client) or Outbound (to vendor)" />
+      <field id="amount" displayName="Amount" displayType="Currency" enableInlineEdit="FALSE" tooltip="Payment amount" />
+      <field id="payment_method_category_id" displayName="Method" displayType="SingleSelect" enableInlineEdit="FALSE" tooltip="Payment method used" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Payment status" />
+      <field id="reference" displayName="Reference" displayType="Text" enableInlineEdit="FALSE" tooltip="Whop transaction ID or external reference" />
+    </component>
+  </pageSection>
+
+  <!-- ===== Child Tab: Requests ===== -->
+  <pageSection
+    name="companies_child_tab_requests"
+    layout="child_tab"
+    displayName="Requests"
+  >
+    <component
+      name="requests_list"
+      layout="ListView"
+      table_id="requests"
+      createButton="VISIBLE"
+      editType="DETAILS"
+    >
+      <field id="request_number" displayName="Request #" displayType="Text" enableInlineEdit="FALSE" tooltip="Human-readable request reference" />
+      <field id="title" displayName="Title" displayType="Text" enableInlineEdit="FALSE" tooltip="Brief description of the request" />
+      <field id="priority_category_id" displayName="Priority" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Request priority level" />
+      <field id="status_category_id" displayName="Status" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Current request status" />
+    </component>
+  </pageSection>
+
+  <!-- ===== Child Tab: Account Assignments ===== -->
+  <pageSection
+    name="companies_child_tab_account_assignments"
+    layout="child_tab"
+    displayName="Assignments"
+  >
+    <component
+      name="account_assignments_list"
+      layout="ListView"
+      table_id="account_assignments"
+      createButton="VISIBLE"
+      editType="INLINE"
+    >
+      <field id="internal_team_id" displayName="Team Member" enableInlineEdit="TRUE" tooltip="Assigned team member">
+        <lookup>
+          <ref table_id="internal_team" field_id="full_name" />
+        </lookup>
+      </field>
+      <field id="entity_type" displayName="Entity Type" displayType="Text" enableInlineEdit="TRUE" tooltip="Which table this assignment covers" />
+      <field id="assignment_type_category_id" displayName="Assignment Type" displayType="SingleSelect" enableInlineEdit="TRUE" tooltip="Primary Owner, Backup, or Support" />
+    </component>
+  </pageSection>
+
+</page>

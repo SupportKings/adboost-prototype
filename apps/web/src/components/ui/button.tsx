@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Slot as SlotPrimitive } from "radix-ui";
 
 const buttonVariants = cva(
-	"group relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap align-top font-medium transition-all duration-150 [-webkit-box-align:center] [-webkit-box-pack:center] [app-region:no-drag] disabled:cursor-default disabled:text-muted-foreground disabled:opacity-60",
+	"group relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap align-top font-medium transition-all duration-150 [-webkit-box-align:center] [-webkit-box-pack:center] [app-region:no-drag] disabled:cursor-default disabled:opacity-60",
 	{
 		variants: {
 			variant: {
@@ -27,18 +27,21 @@ const buttonVariants = cva(
 					"border border-border border-solid",
 					"bg-transparent hover:bg-accent hover:text-accent-foreground",
 					"shadow-xs",
+					"disabled:text-muted-foreground",
 				],
 				secondary: [
 					"text-secondary-foreground",
 					"border border-border border-solid",
 					"bg-secondary hover:bg-secondary/80",
 					"shadow-xs",
+					"disabled:text-muted-foreground",
 				],
 				ghost: [
 					"text-foreground",
 					"bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-800",
+					"disabled:text-muted-foreground",
 				],
-				link: ["text-primary", "bg-transparent hover:underline"],
+				link: ["text-primary", "bg-transparent hover:underline", "disabled:text-muted-foreground"],
 			},
 			size: {
 				default: "m-0 h-8 cursor-default rounded-[5px] px-3 py-1.5 text-xs",
