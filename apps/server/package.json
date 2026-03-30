@@ -26,7 +26,7 @@
 	"devDependencies": {
 		"@types/bun": "^1.2.21",
 		"@vitest/coverage-v8": "^4.0.18",
-		"tsdown": "^0.20.1",
+		"tsdown": "^0.21.7",
 		"tsx": "^4.20.5",
 		"typescript": "^5.9.2",
 		"vitest": "^4.0.18"
